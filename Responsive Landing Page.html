@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Landing Page</title>
+
+  <style>
+    /* ====== RESET ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      scroll-behavior: smooth;
+      background: #0f172a;
+      color: white;
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 18px 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.4s ease;
+      background: transparent;
+      backdrop-filter: blur(5px);
+    }
+
+    nav.scrolled {
+      background: linear-gradient(90deg, #1669b0d5, #6366f1);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+      padding: 15px 60px;
+    }
+
+    .logo {
+      font-size: 1.7em;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    nav.scrolled .logo {
+      color: #f1f5f9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #38bdf8;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ====== HERO SECTION ====== */
+    section {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 10%;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #home {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
+      background-size: 180% 200%;
+      animation: gradientMove 10s infinite alternate;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      font-size: 1.15em;
+      color: #cbd5e1;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 1em;
+      color: white;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    /* ====== SECTION COLORS ====== */
+    #about { background: #0f172a; }
+    #services { background: #1e293b; }
+    #contact { background: #334155; }
+
+    /* ====== RESPONSIVE DESIGN ====== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 30px;
+      }
+      .nav-links {
+        gap: 15px;
+      }
+      h1 {
+        font-size: 2em;
+      }
+      p {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav id="navbar">
+    <div class="logo">NavBar</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ====== SECTIONS ====== -->
+  <section id="home">
+    <h1>Welcome to NavBar</h1>
+    <p>Empowering businesses with modern, elegant, and responsive web experiences. Designed with a professional aesthetic to impress and inspire.</p>
+    <button>Get Started</button>
+  </section>
+
+  <section id="about">
+    <h1>About Us</h1>
+    <p>At NavBar, we specialize in creating visually appealing, user-centric web solutions. Our team blends creativity, strategy, and innovation to deliver digital excellence.</p>
+  </section>
+
+  <section id="services">
+    <h1>Our Services</h1>
+    <p>We provide end-to-end web development, UI/UX design, and digital optimization strategies to ensure your brand thrives online.</p>
+  </section>
+
+  <section id="contact">
+    <h1>Contact Us</h1>
+    <p>Ready to start your journey? Let’s build something remarkable together.</p>
+    <button>Let’s Talk</button>
+  </section>
+
+  <script>
+    // ===== Navbar scroll effect =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ===== Scroll reveal animation =====
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', revealSections);
+
+    function revealSections() {
+      const triggerBottom = window.innerHeight * 0.8;
+      sections.forEach(sec => {
+        const boxTop = sec.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          sec.classList.add('show');
+        }
+      });
+    }
+
+    // Trigger reveal on load
+    revealSections();
+  </script>
+
+</body>
+</html>
